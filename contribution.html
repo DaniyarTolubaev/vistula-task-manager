@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Contribution</title>
+</head>
+<body>
+    <h1>Team Contribution</h1>
+    <button id="load-contributor">Show Contributor</button>
+    <p id="contributor-student-id"></p>
+
+    <script>
+        document.getElementById("load-contributor")
+            .addEventListener("click", async () => {
+                try {
+                    const response = await fetch("./contribution.json");
+                    if (!response.ok) {
+                        throw new Error("Could not load contributor");
+                    }
+                    const data = await response.json();
+
+                    document.getElementById("contributor-student-id")
+                        .textContent = "Contributor Student ID: "
+                        + data.contributorStudentId;
+                } catch (error) {
+                    document.getElementById("contributor-student-id")
+                        .textContent = error.message;
+                }
+            });
+    </script>
+</body>
+</html>
