@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <meta name="description" content="A simple task manager and team collaboration demo.">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Task Manager home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Task Manager</span>
+      </a>
+      <span class="student-badge">Student ID <strong id="student-id">73495</strong></span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1 id="page-title">Task Manager</h1>
+        <p class="intro-copy">Plan your work, keep track of progress, and get things done.</p>
+      </section>
+
+      <section class="dashboard" aria-label="Task dashboard">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">STAY ON TRACK</p>
+              <h2 id="form-heading">Create a task</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">＋</span>
+          </div>
+          <form id="task-form">
+            <label for="task-title">Task title <span aria-hidden="true">*</span></label>
+            <input id="task-title" name="title" type="text" maxlength="200" placeholder="e.g. Prepare project presentation" required>
+
+            <label for="task-description">Description <span class="optional">(optional)</span></label>
+            <textarea id="task-description" name="description" rows="4" placeholder="Add a few details to help you get started"></textarea>
+
+            <div class="form-actions">
+              <button id="task-submit" class="button button-primary" type="submit">Add task <span aria-hidden="true">→</span></button>
+              <button id="cancel-edit" class="button button-quiet" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+          <div class="section-heading task-heading">
+            <div>
+              <p class="eyebrow">THE BIG PICTURE</p>
+              <h2 id="tasks-heading">Your tasks</h2>
+            </div>
+            <span id="task-count" class="task-count" aria-live="polite">Loading…</span>
+          </div>
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>Small steps make big progress.</span>
+        <a id="contribution-link" href="./contribution.html">Contributions <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </body>
+</html>
